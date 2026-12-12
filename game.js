@@ -222,10 +222,8 @@ function Loptica(x, y, width, height, brzina_x, brzina_y, boja1, boja2) {
       this.brzina_y = -this.brzina_y;
       this.brzina_x =
         (this.brzina_x / Math.abs(this.brzina_x)) /* Zadrzi predznak*/ *
-        (Math.abs(this.x - (platforma.x + platforma.width / 2)) /
-          (platforma.width / 2)) *
-        1.5 *
-        brz_loptice_x; // Adjust horizontal speed based on where it hits the platform
+        (Math.abs(this.x - (platforma.x + platforma.width / 2)) / (platforma.width / 2)) 
+        * 1.5 * brz_loptice_x; // Adjust horizontal speed based on where it hits the platform
     }
     var osSudara = colidesWithBlocks(this);
     if (osSudara === "x") this.brzina_x = -this.brzina_x;
@@ -253,7 +251,7 @@ function colidesWithBlocks(loptica) {
       if (blokovi.length === 0) {
         game_over = true;
       }
-      return preklapanjeX < preklapanjeY ? "x" : "y";
+      return preklapanjeX < preklapanjeY ? "y" : "x";
     }
   }
   return null; // Nije došlo do sudara
