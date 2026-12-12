@@ -1,6 +1,7 @@
 const br_cigli = 50; // Broj cigli
 const brz_loptice_x = 5; // Brzina loptice
 const brz_loptice_y = 5; // Brzina loptice
+var game_over = false; // Status igre
 
 var tipke = {
   lijevo: false,
