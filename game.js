@@ -251,7 +251,7 @@ function colidesWithBlocks(loptica) {
       if (blokovi.length === 0) {
         game_over = true;
       }
-      return preklapanjeX < preklapanjeY ? "y" : "x";
+      return preklapanjeX < preklapanjeY ? "x" : "y";
     }
   }
   return null; // Nije došlo do sudara
