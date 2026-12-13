@@ -23,7 +23,7 @@ if (br_cigli % 5 !== 0) {
   alert("Broj cigli mora biti deljiv sa 5!"); // Provera da li je broj cigli deljiv sa 5
 }
 
-function nacrtaj3DPravokutnik(x, y, sirina, visina, svijetlaBoja, tamnaBoja) {
+function nacrtaj3DPravokutnik(x, y, sirina, visina, svijetlaBoja, tamnaBoja) {  // za crtanje pravokutnika
   var ctx = myGameArea.context;
   var gradient = ctx.createLinearGradient(x, y, x, y + visina);
   gradient.addColorStop(0, svijetlaBoja);
@@ -72,14 +72,14 @@ function pripremiIgru() {
     myGameArea.canvas.height / 2 + 10,
   ); // Ispis teksta
 
-  onkeydown = function (e) {
+  onkeydown = function (e) {  // pokretanje igre kada se pritisne tipka SPACE
     if (e.code === "Space") {
       onkeydown = null; // Uklanjanje event listenera nakon pokretanja igre
       myGameArea.start();
     }
   };
 
-  window.addEventListener("keydown", function (e) {
+  window.addEventListener("keydown", function (e) {   // event listener za tipke lijevo/desno
     if (e.code === "ArrowLeft" || e.code === "ArrowRight") {
       e.preventDefault();
     }
@@ -103,19 +103,21 @@ var myGameArea = {
     loptica.x = this.canvas.width / 2;
     loptica.y = this.canvas.height - 70;
     score = 0; // Resetiranje rezultata
+    loptica.brzina_x = brz_loptice_x; // Resetiranje brzine loptice
+    loptica.brzina_y = brz_loptice_y;
     this.context = this.canvas.getContext("2d");
     document.body.insertBefore(this.canvas, document.body.childNodes[0]);
   },
   start: function () {
     this.frameNo = 0;
-    this.interval = setInterval(updateGameArea, 20);
+    this.interval = setInterval(updateGameArea, 20);  // zovi svakih 20ms funkciju updateGameArea
   },
   stop: function () {
-    clearInterval(this.interval);
+    clearInterval(this.interval);  // zaustavi pozivanje funkcije updateGameArea
     this.interval = null;
   },
   clear: function () {
-    this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);  // brisanje canvas-a
   },
   nacrtajBlokove: function () {
     var ctx = this.context;
@@ -157,8 +159,8 @@ var boje_redova = [
 ];
 
 var blokovi = [];
-for (var i = 0; i < 5; i++) {
-  for (var j = 0; j < br_cigli / 5; j++) {
+for (var i = 0; i < 5; i++) { 
+  for (var j = 0; j < br_cigli / 5; j++) { 
     blokovi.push({
       x: j * (width_cigle + 30) + 15,
       y: i * (height_cigle + 15) + 50,
@@ -192,7 +194,7 @@ function Loptica(x, y, width, height, brzina_x, brzina_y, boja1, boja2) {
   this.boja1 = boja1;
   this.boja2 = boja2;
 
-  this.update = function () {
+  this.update = function () {  // crtanje loptice
     var ctx = myGameArea.context;
     ctx.save();
     ctx.translate(this.x, this.y);
@@ -214,7 +216,7 @@ function Loptica(x, y, width, height, brzina_x, brzina_y, boja1, boja2) {
     if (this.y - this.height / 2 < 0) this.brzina_y = -this.brzina_y;
     else if (this.y + this.height / 2 >= myGameArea.context.canvas.height) {
       this.brzina_y = -this.brzina_y;
-      GameOver();
+      GameOver();  // loptica je pala ispod platforme
     }
     this.x += this.brzina_x;
     this.y -= this.brzina_y;
@@ -223,7 +225,7 @@ function Loptica(x, y, width, height, brzina_x, brzina_y, boja1, boja2) {
       this.brzina_x =
         (this.brzina_x / Math.abs(this.brzina_x)) /* Zadrzi predznak*/ *
         (Math.abs(this.x - (platforma.x + platforma.width / 2)) / (platforma.width / 2)) 
-        * 1.5 * brz_loptice_x; // Adjust horizontal speed based on where it hits the platform
+        * 1.5 * brz_loptice_x; // Povećanje brzine loptice ovisno o udaljenosti od centra platforme
     }
     var osSudara = colidesWithBlocks(this);
     if (osSudara === "x") this.brzina_x = -this.brzina_x;
@@ -231,7 +233,7 @@ function Loptica(x, y, width, height, brzina_x, brzina_y, boja1, boja2) {
   };
 }
 
-function colidesWithBlocks(loptica) {
+function colidesWithBlocks(loptica) {  // provjera sudara loptice s blokovima
   for (var i = 0; i < blokovi.length; i++) {
     var b = blokovi[i];
     var preklapanjeX =
@@ -257,7 +259,7 @@ function colidesWithBlocks(loptica) {
   return null; // Nije došlo do sudara
 }
 
-function colidesWithPlatforma(loptica) {
+function colidesWithPlatforma(loptica) {  // provjera sudara loptice s platformom
   return (
     loptica.y + loptica.height / 2 >= platforma.y &&
     loptica.x + loptica.width / 2 >= platforma.x &&
@@ -265,7 +267,7 @@ function colidesWithPlatforma(loptica) {
   );
 }
 
-function pomakniPlatformu() {
+function pomakniPlatformu() {  // pomicanje platforme lijevo/desno
   var brzina = 10;
   if (tipke.lijevo) {
     platforma.x = Math.max(0, platforma.x - brzina);
@@ -278,7 +280,7 @@ function pomakniPlatformu() {
   }
 }
 
-function updateGameArea() {
+function updateGameArea() {  // funkcija koja se poziva svakih 20ms
   pomakniPlatformu();
   myGameArea.clear();
   myGameArea.nacrtajBlokove();
@@ -286,7 +288,7 @@ function updateGameArea() {
   loptica.update();
   if (game_over) {
     myGameArea.clear();
-    myGameArea.nacrtajBlokove();
+    game_over = false; // Resetiranje statusa igre
     GameOver();
   }
 }
@@ -307,7 +309,6 @@ function GameOver() {
     if (e.key === "Enter") {
       onkeydown = null; // Uklanjanje event listenera nakon pokretanja igre
       pripremiIgru();
-      console.log("Igra je resetirana. Pritisnite SPACE za početak.");
     }
   };
 }
